@@ -1192,5 +1192,15 @@
     }
   });
 </script>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function() {
+    if (typeof gtag === 'function') {
+      gtag('event', 'qualify_lead', {
+        event_category: 'contato',
+        event_label: 'formulario_landing'
+      });
+    }
+  });
+</script>
 </body>
 </html>
