@@ -1193,11 +1193,17 @@
   });
 </script>
 <script>
+  function getRefParam() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('ref') || 'direto';
+  }
+
   document.getElementById('contactForm').addEventListener('submit', function() {
     if (typeof gtag === 'function') {
       gtag('event', 'qualify_lead', {
         event_category: 'contato',
-        event_label: 'formulario_landing'
+        event_label: 'formulario_landing',
+        indicacao: getRefParam()
       });
     }
   });
